@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div>
+        <div id="calculator">
+            <input type="text" id="display" placeholder="0" readonly>
+            
+            <div class="button-container">
+                <button class="button clear" onclick="clearDisplay()">AC</button>
+                <button class="button operator" onclick="updateDisplay('/')">÷</button>
+                <button class="button operator" onclick="updateDisplay('*')">×</button>
+                
+                <button class="button" onclick="updateDisplay('7')">7</button>
+                <button class="button" onclick="updateDisplay('8')">8</button>
+                <button class="button" onclick="updateDisplay('9')">9</button>
+                <button class="button operator" onclick="updateDisplay('-')">−</button>
+                
+                <button class="button" onclick="updateDisplay('4')">4</button>
+                <button class="button" onclick="updateDisplay('5')">5</button>
+                <button class="button" onclick="updateDisplay('6')">6</button>
+                <button class="button operator" onclick="updateDisplay('+')">+</button>
+                
+                <button class="button" onclick="updateDisplay('1')">1</button>
+                <button class="button" onclick="updateDisplay('2')">2</button>
+                <button class="button" onclick="updateDisplay('3')">3</button>
+                <button class="button" onclick="updateDisplay('.')">.</button>
+                
+                <button class="button" style="grid-column: span 2;" onclick="updateDisplay('0')">0</button>
+                <button class="button equal" onclick="calculate()">=</button>
+            </div>
+            <p class="footer-text">MINIMAL CALC v1.0</p>
+        </div>
+    </div>
+
+    <script>
+        let currentDisplay = '';
+        const displayInput = document.querySelector('#display');
+
+        function updateDisplay(value) {
+            currentDisplay += value;
+            displayInput.value = currentDisplay;
+        }
+
+        function clearDisplay() {
+            currentDisplay = '';
+            displayInput.value = '';
+        }
+
+        function calculate() {
+            try {
+                // Safety check: only evaluate if there's content
+                if(currentDisplay === '') return;
+                
+                currentDisplay = eval(currentDisplay).toString();
+                displayInput.value = currentDisplay;
+            } catch (error) {
+                displayInput.value = "Error";
+                currentDisplay = '';
+            }
+        }
+    </script>
+  </body>
+</html>
